@@ -22,12 +22,18 @@ Achievement_WrongGame(); // async
 (async() => { await Achievement_WrongGame(); })(); // sync
 ```
 
-### Auto Play Combat
+### Start Auto Play Combat
 
 ```javascript
-main(); // async
+runmain = true; main(); // async
 ```
 
 ```javascript
-(async() => { await main(); })(); // sync
+(async() => { runmain = true; await main(); })(); // sync
+```
+
+### Stop Auto Play Combat
+
+```javascript
+runmain = false;
 ```

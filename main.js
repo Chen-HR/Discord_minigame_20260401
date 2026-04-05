@@ -9,6 +9,13 @@ async function clickKey(key, interval_ms) {
 
 function getElement(selector) { try { return document.querySelector(selector); } catch (error) { return null; } }
 
+function tryClick(selector) { try { document.querySelector(selector).click(); } catch (error) { console.error("Error trying to click " + selector); } }
+function tryClick_TryAgainButton() { 
+  tryClick("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6)");
+  tryClick("#«r37» > div > div > div > div > div.footer__0cc07 > div > div > div.heading-xxl\\/normal_cf4812.visibleText__65fca.text__65fca.button__0cc07.text_a2a25a"); 
+}
+function tryClick_ReturnButton() { tryClick("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div.container__24749 > div.leftHeader__24749 > div > div > div.content__8128e"); }
+
 function getAdventureButton() { return getElement("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div.main__8e80e > div > div.actions__8e80e > div.gameActions__8e80e > div.game__5c62c > div.activityButton__8af73 > div.button__65fca.buttonWhite__65fca.clickable__5c90e > div > div.heading-xxl\\/normal_cf4812.visibleText__65fca.text__65fca.hasAsset__65fca.activityButtonText__8af73.text_a2a25a"); }
 function getCraftingButton() { return getElement("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div.main__8e80e > div > div.actions__8e80e > div.gameActions__8e80e > div:nth-child(2) > div.button__65fca.buttonWhite__65fca.clickable__5c90e:not([class*='disabled__65fca']) > div > div.heading-xxl\\/normal_cf4812.visibleText__65fca.text__65fca.hasAsset__65fca.activityButtonText__8af73.text_a2a25a"); }
 function getCombatButton() { return getElement("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div.main__8e80e > div > div.actions__8e80e > div.gameActions__8e80e > div:nth-child(3) > div.button__65fca.buttonWhite__65fca.clickable__5c90e:not([class*='disabled__65fca']) > div > div.heading-xxl\\/normal_cf4812.visibleText__65fca.text__65fca.hasAsset__65fca.activityButtonText__8af73.text_a2a25a"); }
@@ -67,9 +74,6 @@ async function Combat(load_interval_ms, click_interval_ms) { // Support for Warr
       }
       await sleep(click_interval_ms*2);
     }
-    const continueBtn = getElement("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div:nth-child(2) > div > div.rewardsContainer__24749 > div > div.continueButtonWrapper__24749 > div > div > div.heading-xxl\\/normal_cf4812.visibleText__65fca.text__65fca.text_a2a25a");
-    if (continueBtn != null) continueBtn.click();
-    await sleep(load_interval_ms);
   } else
   if (warriorGameContainer != null) {
   } else
@@ -78,10 +82,14 @@ async function Combat(load_interval_ms, click_interval_ms) { // Support for Warr
       rangerGameContainer.querySelector("div.targetContainer_b6b008 > div.clickable__5c90e").click();
       await sleep(click_interval_ms*2);
     }
-    const continueBtn = getElement("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div:nth-child(2) > div > div.rewardsContainer__24749 > div > div.continueButtonWrapper__24749 > div > div > div.heading-xxl\/normal_cf4812.visibleText__65fca.text__65fca.text_a2a25a");
-    if (continueBtn != null) continueBtn.click();
-    await sleep(load_interval_ms);
   }
+  await sleep(load_interval_ms);
+  tryClick("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div:nth-child(2) > div > div.rewardsContainer__24749 > div > div.continueButtonWrapper__24749 > div > div > div.heading-xxl\\/normal_cf4812.visibleText__65fca.text__65fca.text_a2a25a");
+  tryClick("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div:nth-child(2) > div > div.rewardsContainer__24749 > div > div.continueButtonWrapper__24749 > div > div > div.heading-xxl\\/normal_cf4812.hiddenText__65fca.text__65fca.text_a2a25a");
+  tryClick("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div:nth-child(2) > div > div.rewardsContainer__24749 > div > div.continueButtonWrapper__24749 > div > div > div.heading-xxl\\/normal_cf4812.visibleText__65fca.text__65fca.text_a2a25a");
+  tryClick("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div:nth-child(2) > div > div.rewardsContainer__24749 > div > div.continueButtonWrapper__24749 > div > div > div.heading-xxl\\/normal_cf4812.text__65fca.text_a2a25a");
+  tryClick_ReturnButton()
+  await sleep(load_interval_ms);
 }
 async function Crafting(load_interval_ms, click_interval_ms) {
   var round = 3; while (round > 0) {
@@ -89,7 +97,7 @@ async function Crafting(load_interval_ms, click_interval_ms) {
     const container = getElement("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div.container__24749 > div.game__24749 > div > div.craftingContainer__34527 > div.sequences__34527");
     if (container == null) continue;
     else {
-      const actions = Array.from(container.querySelectorAll("img")).map(img => img.alt);
+      let actions = Array.from(container.querySelectorAll("img")).map(img => img.alt);
       console.log("actions sequence:", actions);
       for (const act of actions) {
         const key = keyMap[act];
@@ -104,12 +112,15 @@ async function Crafting(load_interval_ms, click_interval_ms) {
     round--; 
   }
   await sleep(load_interval_ms);
-  const continueBtn = getElement("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div.container__24749 > div.rewardsContainer__24749 > div > div.continueButtonWrapper__24749 > div > div");
-  if (continueBtn != null) continueBtn.click();
+  tryClick("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div.container__24749 > div.rewardsContainer__24749 > div > div.continueButtonWrapper__24749 > div > div");
+  tryClick_ReturnButton();
   await sleep(load_interval_ms);
 }
+var runmain = true;
 async function main() {
-  while (true) {
+  while (runmain) {
+    tryClick_TryAgainButton();
+    tryClick_ReturnButton();
     await sleep(10);
     AdventureButton = getAdventureButton();
     CraftingButton = getCraftingButton();
