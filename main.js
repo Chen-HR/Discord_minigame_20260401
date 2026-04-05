@@ -23,7 +23,7 @@ var warriorGameContainer = getWarriorGameContainer();
 var rangerGameContainer = getRangerGameContainer();
 
 async function Achievement_CuriousCat() { 
-  var i=16;
+  var i=10;
   while (i>0) {
     await sleep(100);
     try { document.querySelector("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div.main__8e80e > div > div.actions__8e80e > div.wrapper_f61205 > div.border_fae467.borderBlack_fae467.panel_f61205 > div:nth-child(2) > div > div > div.content__8128e.buttonContent_f61205").click(); } catch (error) { continue; }
@@ -33,7 +33,7 @@ async function Achievement_CuriousCat() {
   }
 }
 async function Achievement_WrongGame() { 
-  var i=16;
+  var i=500;
   while (i>0) {
     await sleep(100);
     try { getElement("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div.main__8e80e > div > div.content__8e80e > div.dragonContainer__8e80e > div.dragonClickable__8e80e").click(); } catch (error) { continue; }
