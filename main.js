@@ -78,7 +78,7 @@ async function Combat(load_interval_ms, click_interval_ms) { // Support for Warr
       rangerGameContainer.querySelector("div.targetContainer_b6b008 > div.clickable__5c90e").click();
       await sleep(click_interval_ms*2);
     }
-    const continueBtn = getElement("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div:nth-child(2) > div > div.rewardsContainer__24749 > div > div.continueButtonWrapper__24749 > div > div > div.heading-xxl\\/normal_cf4812.visibleText__65fca.text__65fca.text_a2a25a");
+    const continueBtn = getElement("#app-mount > div.appAsidePanelWrapper_a3002d > div > div:nth-child(6) > div > div.container__73695 > div:nth-child(2) > div > div.rewardsContainer__24749 > div > div.continueButtonWrapper__24749 > div > div > div.heading-xxl\/normal_cf4812.visibleText__65fca.text__65fca.text_a2a25a");
     if (continueBtn != null) continueBtn.click();
     await sleep(load_interval_ms);
   }
