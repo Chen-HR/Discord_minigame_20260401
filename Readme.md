@@ -9,7 +9,7 @@ Achievement_CuriousCat(); // async
 ```
 
 ```javascript
-(async() { await Achievement_CuriousCat(); })(); // sync
+(async() => { await Achievement_CuriousCat(); })(); // sync
 ```
 
 ### Get Achievement: Wrong Game
@@ -19,11 +19,15 @@ Achievement_WrongGame(); // async
 ```
 
 ```javascript
-(async() { await Achievement_WrongGame(); })(); // sync
+(async() => { await Achievement_WrongGame(); })(); // sync
 ```
 
 ### Auto Play Combat
 
 ```javascript
-main();
+main(); // async
+```
+
+```javascript
+(async() => { await main(); })(); // sync
 ```
